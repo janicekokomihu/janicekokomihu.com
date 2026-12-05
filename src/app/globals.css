@@ -10,6 +10,38 @@
   --animate-fade-up: fade-up 0.8s ease-out both;
   --animate-gradient: gradient-shift 12s ease infinite;
   --animate-float: float 4s ease-in-out infinite;
+  --animate-reveal-up: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-highlight: highlight 0.9s ease-out both;
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+
+  /* 文字從遮罩下方升上來 */
+  @keyframes reveal-up {
+    from {
+      transform: translateY(110%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  /* 螢光筆由左到右畫出來 */
+  @keyframes highlight {
+    from {
+      background-size: 0% 100%;
+    }
+    to {
+      background-size: 100% 100%;
+    }
+  }
+  /* 跑馬燈：內容是兩份相同的文字，移動 50% 剛好無縫接上 */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
   @keyframes fade-up {
     from {
