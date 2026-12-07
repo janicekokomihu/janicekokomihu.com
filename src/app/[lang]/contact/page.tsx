@@ -1,21 +1,34 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PageIntro from "@/components/PageIntro";
-import { contactItems } from "@/data/contact";
+import { getContactItems } from "@/data/contact";
+import { hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n";
 
-export const metadata: Metadata = { title: "聯絡資訊" };
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/contact">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  return { title: (await getDictionary(lang)).contact.metaTitle };
+}
 
-export default function ContactPage() {
+export default async function ContactPage({
+  params,
+}: PageProps<"/[lang]/contact">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { contact } = await getDictionary(lang);
+  const items = getContactItems(lang);
+
   return (
     <div className="flex flex-col gap-10">
       <div className="animate-fade-up motion-reduce:animate-none">
-        <PageIntro
-          title="聯絡資訊"
-          description="想聊聊或合作，可以從這些地方找到我。"
-        />
+        <PageIntro title={contact.title} description={contact.description} />
       </div>
 
       <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
-        {contactItems.map((item, i) => (
+        {items.map((item, i) => (
           <li
             key={item.label}
             style={{ animationDelay: `${150 + i * 100}ms` }}

@@ -1,20 +1,33 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PageIntro from "@/components/PageIntro";
 import { resumeSections } from "@/data/resume";
+import { hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n";
 
-export const metadata: Metadata = { title: "履歷" };
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/resume">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  return { title: (await getDictionary(lang)).resume.metaTitle };
+}
 
-export default function ResumePage() {
+export default async function ResumePage({
+  params,
+}: PageProps<"/[lang]/resume">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { resume } = await getDictionary(lang);
+  const sections = resumeSections[lang];
+
   return (
     <div className="flex flex-col gap-12">
       <div className="animate-fade-up motion-reduce:animate-none">
-        <PageIntro
-          title="履歷"
-          description="學歷、經歷、競賽與技能。"
-        />
+        <PageIntro title={resume.title} description={resume.description} />
       </div>
 
-      {resumeSections.map((section, i) => (
+      {sections.map((section, i) => (
         <section
           key={section.heading}
           // 每個區塊依序進場
@@ -46,7 +59,7 @@ export default function ResumePage() {
                       rel="noopener noreferrer"
                       className="mt-1 inline-block text-sm underline underline-offset-4 hover:text-foreground/70"
                     >
-                      {item.linkLabel ?? "相關連結"} ↗
+                      {item.linkLabel} ↗
                     </a>
                   )}
                 </div>
