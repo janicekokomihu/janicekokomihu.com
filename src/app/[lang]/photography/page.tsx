@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PageIntro from "@/components/PageIntro";
+import PhotoGallery from "@/components/photography/PhotoGallery";
+import { getRooms, photoText } from "@/data/photography";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 
@@ -20,6 +21,11 @@ export default async function PhotographyPage({
   const { photography } = await getDictionary(lang);
 
   return (
-    <PageIntro title={photography.title} description={photography.description} />
+    <PhotoGallery
+      title={photography.title}
+      description={photography.description}
+      rooms={getRooms(lang)}
+      text={photoText[lang]}
+    />
   );
 }

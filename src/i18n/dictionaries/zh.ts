@@ -42,7 +42,7 @@ const zh = {
   photography: {
     metaTitle: "攝影",
     title: "攝影",
-    description: "這裡之後會放我拍的照片。（施工中）",
+    description: "戴上鏡片走進走廊：每扇門是一個攝影系列。（照片整理中）",
   },
   blog: {
     metaTitle: "部落格",
