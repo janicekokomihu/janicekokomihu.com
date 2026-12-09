@@ -1,0 +1,150 @@
+/*
+  全站共用的 HUD（抬頭顯示器）樣式：關於、聯絡頁使用。
+  一致的「鏡片」語言：深色舞台、白色線稿、藍色提示、四角框選括號、等寬字狀態列。
+  （攝影頁目前有自己的一份，之後可以改成也用這裡的。）
+*/
+
+.stage {
+  --stage: #2f2f2f;
+  --ink: #f2f2ee;
+  --line: rgb(255 255 255 / 0.85);
+  --line-dim: rgb(255 255 255 / 0.25);
+  --hud: #60a5fa;
+  --hud-dim: rgb(96 165 250 / 0.4);
+  --hand: "Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive;
+  --mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+
+  position: relative;
+  border-radius: 1.5rem;
+  background: var(--stage);
+  color: var(--ink);
+  overflow: hidden;
+  overflow: clip; /* 裁掉超出的內容，而且不能被程式偷偷捲動 */
+  isolation: isolate;
+}
+.stage :focus-visible {
+  outline: 1.5px dashed var(--hud);
+  outline-offset: 4px;
+}
+
+/* 四個角的框選括號。用 --c 換顏色、--l 換長度 */
+.bk {
+  --c: var(--hud);
+  --l: 10px;
+  --t: 1.5px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--l) var(--t),
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--t) var(--l),
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) var(--t),
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--t) var(--l),
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--l) var(--t),
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--t) var(--l),
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) var(--t),
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+
+/* 舞台四角的大框 + 上方狀態列（HudFrame 元件） */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.frame {
+  position: absolute;
+  inset: 12px;
+  --l: 18px;
+  --c: var(--hud-dim);
+}
+.top {
+  position: absolute;
+  top: 20px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--hud);
+  white-space: nowrap;
+}
+.top span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rec {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--hud);
+  vertical-align: 1px;
+  animation: blink 2.4s infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* 膠囊按鈕：一般（藍框）與主要（實心藍） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--hud-dim);
+  border-radius: 999px;
+  background: rgb(47 47 47 / 0.72);
+  color: var(--hud);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.btn:hover {
+  border-color: var(--hud);
+}
+.btnPrimary {
+  background: var(--hud);
+  border-color: var(--hud);
+  color: #1a1b1c;
+}
+.btnPrimary:hover {
+  background: #93c5fd;
+}
+
+/* 小標：等寬字、淡藍 */
+.label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--hud);
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .top {
+    left: 22px;
+    right: 22px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}

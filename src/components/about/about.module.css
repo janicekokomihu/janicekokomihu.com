@@ -1,0 +1,409 @@
+/*
+  關於頁：照鏡子。
+  鏡片先掃描鏡子 → 框住鏡中的人 → 旁邊浮出身分資料 → 房間裡的三件東西（相機、臺灣地圖、麥克風）被一一辨識。
+  整段是純 CSS 動畫（animation-delay 排順序），不需要 JavaScript。
+*/
+
+.room {
+  padding: 60px 28px 24px;
+}
+
+/* 背景：地板線與往遠處收的地板格線（純裝飾） */
+/* 放在三欄區塊的底部，剛好在鏡子腳下 */
+.lines {
+  position: absolute;
+  left: -28px;
+  right: -28px;
+  bottom: -34px;
+  width: calc(100% + 56px);
+  height: 34px;
+  pointer-events: none;
+}
+.lines line {
+  stroke: var(--line-dim);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* 三欄：身分資料 | 鏡子 | 房間裡的東西 */
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.75fr) minmax(0, 1fr);
+  grid-template-areas: "readout mirror objects";
+  align-items: center;
+  gap: 28px;
+}
+
+/* ---------- 身分資料 ---------- */
+.readout {
+  grid-area: readout;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.name {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 48px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.name small {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--hand);
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--hud);
+}
+.fields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+.fields dt {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgb(255 255 255 / 0.45);
+  padding-top: 1px;
+}
+.fields dd {
+  margin: 0;
+}
+.blurb {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgb(255 255 255 / 0.75);
+}
+/* 資料一行一行浮出來（--i 是第幾行） */
+.appear {
+  animation: appear 0.6s ease both;
+  animation-delay: calc(1.8s + var(--i, 0) * 0.12s);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+/* ---------- 鏡子 ---------- */
+.mirrorWrap {
+  grid-area: mirror;
+  display: flex;
+  justify-content: center;
+}
+.mirror {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1 / 1.85;
+  border: 1.5px solid var(--line);
+  border-radius: 999px 999px 10px 10px; /* 上圓下方的落地鏡 */
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.1), transparent 38%, transparent 70%, rgb(255 255 255 / 0.05));
+}
+/* 鏡子的兩隻腳 */
+.mirror::before,
+.mirror::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  width: 1.5px;
+  height: 14px;
+  background: var(--line);
+}
+.mirror::before {
+  left: 18%;
+  transform: skewX(18deg);
+}
+.mirror::after {
+  right: 18%;
+  transform: skewX(-18deg);
+}
+.mirrorInner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.figure {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+  width: 80%;
+  overflow: visible;
+}
+.figure path,
+.figure circle,
+.figure rect {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+/* 鏡面反光的兩條斜線 */
+.glint {
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  width: 26%;
+  height: 22%;
+  background:
+    linear-gradient(135deg, transparent 46%, rgb(255 255 255 / 0.22) 47% 49%, transparent 50%),
+    linear-gradient(135deg, transparent 62%, rgb(255 255 255 / 0.14) 63% 64%, transparent 65%);
+}
+/* 由上往下掃描 */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 2px;
+  background: var(--hud);
+  box-shadow: 0 0 18px 4px var(--hud-dim);
+  opacity: 0;
+  animation: scan 1.4s cubic-bezier(0.5, 0, 0.5, 1) 0.2s;
+}
+@keyframes scan {
+  0% {
+    top: -4px;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+/* 掃完之後，框選括號從大縮小「鎖定」鏡中的人 */
+.lock {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 32%;
+  bottom: 6%;
+  --l: 14px;
+  animation: lock 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.4s both;
+}
+@keyframes lock {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.lockTag {
+  position: absolute;
+  left: 14%;
+  top: calc(32% - 20px);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--hud);
+  white-space: nowrap;
+  animation: appear 0.5s ease 1.7s both;
+}
+
+/* ---------- 房間裡的東西 ---------- */
+.objects {
+  grid-area: objects;
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.obj {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.icon path,
+.icon rect,
+.icon circle,
+.icon line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.icon .dot {
+  fill: var(--hud);
+  stroke: none;
+}
+/* 臺南（成大）的位置：會呼吸的光點 */
+.icon .pulse {
+  fill: none;
+  stroke: var(--hud);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.icon .bk {
+  position: absolute;
+  inset: -6px;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    inset 0.25s;
+}
+/* 進場時每件東西被辨識一次：括號閃一下 */
+.icon .found {
+  animation: found 1s ease both;
+  animation-delay: calc(2.3s + var(--i, 0) * 0.18s);
+}
+@keyframes found {
+  0% {
+    opacity: 0;
+    inset: -18px;
+  }
+  30%,
+  70% {
+    opacity: 1;
+    inset: -6px;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.objText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.tag {
+  font-family: var(--hand);
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--hud);
+}
+.objReadout {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 0.55);
+}
+.action {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--hud);
+  opacity: 0.7;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.obj:hover .bk,
+.obj:focus-visible .bk {
+  opacity: 1;
+  inset: -10px;
+  animation: none;
+}
+.obj:hover .action,
+.obj:focus-visible .action {
+  opacity: 1;
+  transform: translateX(3px);
+}
+.obj:focus-visible {
+  outline: none;
+}
+
+/* ---------- 底部：一句話 + 履歷按鈕 ---------- */
+.bottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-dim);
+}
+.headline {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: clamp(17px, 2.4vw, 21px);
+  color: rgb(255 255 255 / 0.85);
+}
+.hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.35);
+}
+
+/* ---------- 手機：鏡子在上、三件東西一排、資料在下 ---------- */
+@media (max-width: 720px) {
+  .room {
+    padding: 56px 20px 22px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "mirror" "objects" "readout";
+    gap: 32px;
+  }
+  .mirror {
+    max-width: 150px;
+  }
+  .lines {
+    display: none;
+  }
+  .objects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .obj {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .objReadout {
+    display: none;
+  }
+  .tag {
+    font-size: 17px;
+  }
+  .hint {
+    display: none;
+  }
+}

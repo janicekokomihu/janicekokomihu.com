@@ -28,6 +28,9 @@ const shared = {
   },
 } satisfies Record<string, Shared>;
 
+// 其他頁面也會用到某個連結（例如關於頁的麥克風連到 Spotify），從這裡取
+export const contactLinks = shared;
+
 const text: Record<
   Locale,
   Record<keyof typeof shared, { label: string; note?: string }>
