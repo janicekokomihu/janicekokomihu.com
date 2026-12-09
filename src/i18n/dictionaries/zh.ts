@@ -30,9 +30,21 @@ const zh = {
     headline: "把好奇心，做成真正可以逛的網站。",
     blurb: "我是胡心菱，成大工管系學生。喜歡攝影、田野與社會參與，現在一步一步學著寫程式。",
     ctaResume: "看我的履歷",
-    ctaPhotography: "看攝影作品",
-    footnote: "正在學：Git · GitHub · Next.js",
     tags: ["攝影", "臺灣", "Podcast"],
+    // 鏡子掃描：鏡片辨識出「你」，旁邊浮出身分資料；房間裡三件東西對應三個標籤
+    scan: {
+      status: "鏡子 · 已辨識 1 人",
+      identified: "已辨識",
+      nativeName: "胡心菱",
+      role: "身分",
+      base: "所在",
+      learning: "正在學",
+      learningValue: "Git · GitHub · Next.js",
+      hint: "點房間裡的東西，看更多",
+      camera: { readout: "田野、活動與人物", action: "看攝影作品" },
+      map: { readout: "臺東 · 綠島 · 馬祖 · 都蘭", action: "看旅居與經歷" },
+      mic: { readout: "囝仔麥供喂 · 27 集", action: "在 Spotify 收聽" },
+    },
   },
   resume: {
     metaTitle: "履歷",
@@ -53,6 +65,18 @@ const zh = {
     metaTitle: "聯絡資訊",
     title: "聯絡資訊",
     description: "想聊聊或合作，可以從這些地方找到我。",
+    // 無線電：每個聯絡方式是一個頻道
+    radio: {
+      status: "收訊中",
+      tuned: "已接通",
+      channel: "頻道",
+      presets: "選台",
+      open: "開啟",
+      copy: "複製",
+      copied: "已複製",
+      copyFailed: "請手動選取複製",
+      hint: "← → 轉台",
+    },
   },
 };
 

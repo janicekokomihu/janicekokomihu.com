@@ -161,7 +161,7 @@ const en: ResumeSection[] = [
         period: "Present",
         title:
           "National Cheng Kung University — Industrial and Information Management",
-        role: "Sophomore (admitted through Special Talent Admission to the university-wide undeclared-major program, then transferred in after one year)",
+        role: "Sophomore (admitted through Special Talent Admission to the Cross College Elite Program, then transferred in after one year)",
       },
       {
         period: "2023.09 – 2024.04",

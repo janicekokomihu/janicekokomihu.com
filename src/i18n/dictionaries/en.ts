@@ -34,9 +34,20 @@ const en: Dictionary = {
     blurb:
       "I'm Hsin-Ling Hu, an Industrial and Information Management student at NCKU. I love photography, fieldwork and civic engagement, and I'm learning to code step by step.",
     ctaResume: "View my resume",
-    ctaPhotography: "See photography",
-    footnote: "Learning: Git · GitHub · Next.js",
     tags: ["Photography", "Taiwan", "Podcast"],
+    scan: {
+      status: "Mirror · 1 person identified",
+      identified: "Identified",
+      nativeName: "胡心菱",
+      role: "Role",
+      base: "Based in",
+      learning: "Learning",
+      learningValue: "Git · GitHub · Next.js",
+      hint: "Click things in the room to see more",
+      camera: { readout: "Fieldwork, events and people", action: "See photography" },
+      map: { readout: "Taitung · Green Island · Matsu · Dulan", action: "See travels & experience" },
+      mic: { readout: "囝仔麥供喂 · 27 episodes", action: "Listen on Spotify" },
+    },
   },
   resume: {
     metaTitle: "Resume",
@@ -57,6 +68,17 @@ const en: Dictionary = {
     metaTitle: "Contact",
     title: "Contact",
     description: "Want to chat or collaborate? You can find me here.",
+    radio: {
+      status: "Receiving",
+      tuned: "Connected",
+      channel: "Channel",
+      presets: "Stations",
+      open: "Open",
+      copy: "Copy",
+      copied: "Copied",
+      copyFailed: "Select and copy it manually",
+      hint: "← → to tune",
+    },
   },
 };
 
