@@ -57,12 +57,12 @@ const en: Dictionary = {
   photography: {
     metaTitle: "Photography",
     title: "Photography",
-    description: "Put on the lens and walk down the corridor: each door is a photo series. (Photos coming soon)",
+    description: "My photos, grouped into series. (Photos coming soon)",
   },
   blog: {
     metaTitle: "Blog",
     title: "Blog",
-    description: "My writing and learning notes will go here. (Work in progress)",
+    description: "Writing and learning notes, organised as books by topic.",
   },
   contact: {
     metaTitle: "Contact",
