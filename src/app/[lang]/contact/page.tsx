@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import RadioTuner from "@/components/contact/RadioTuner";
+import PageIntro from "@/components/PageIntro";
 import { getContactItems } from "@/data/contact";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
@@ -19,13 +19,35 @@ export default async function ContactPage({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const { contact } = await getDictionary(lang);
+  const items = getContactItems(lang);
 
   return (
-    <RadioTuner
-      title={contact.title}
-      description={contact.description}
-      items={getContactItems(lang)}
-      text={contact.radio}
-    />
+    <div className="flex flex-col gap-10">
+      <PageIntro title={contact.title} description={contact.description} />
+
+      <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
+        {items.map((item) => (
+          <li key={item.label}>
+            <a
+              href={item.href}
+              // 只有網站連結開新分頁；mailto:/tel: 交給信箱或撥號程式處理
+              {...(item.href.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className="group flex items-center justify-between gap-4 py-5 hover:text-foreground/70"
+            >
+              <span>
+                <span className="block text-sm text-foreground/60">
+                  {item.label}
+                  {item.note && ` · ${item.note}`}
+                </span>
+                <span className="mt-0.5 block text-xl font-semibold">{item.value}</span>
+              </span>
+              <span aria-hidden className="text-xl">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
